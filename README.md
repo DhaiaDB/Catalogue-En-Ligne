@@ -20,3 +20,6 @@ La liste est dans le tableau `EV` du script (date de début `s`, date de fin `e`
 
 ## WhatsApp
 Le numéro est écrit sous la forme `213770318349` dans le script (constante `WA`) et dans les liens `wa.me` du bouton flottant et du pied de page. Pour le changer, remplacer ce numéro partout (format international, sans 0 ni +).
+
+## Photo de l’auteur
+Dans `index.html`, la constante `PHOTO` (près de la fin du script) reçoit la photo en `data:image/jpeg;base64,...`. Tant qu’elle est vide, les initiales « MB » s’affichent.
