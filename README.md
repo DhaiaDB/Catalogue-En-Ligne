@@ -3,7 +3,7 @@
 Page web de présentation de la gamme Theraplos Laboratoires (19 produits), destinée aux médecins et aux pharmaciens. Pas de commande.
 
 ## Contenu
-- `index.html` : la page complète (images, styles et fiches produits inclus, aucun autre fichier nécessaire)
+- `index.html` : la page complète (carrousel d’événements scientifiques, gamme de produits, images et styles inclus, aucun autre fichier nécessaire)
 - `.nojekyll` : indique à GitHub Pages de publier le site tel quel
 
 ## Publier avec GitHub Pages
@@ -14,3 +14,6 @@ Page web de présentation de la gamme Theraplos Laboratoires (19 produits), dest
 
 ## Modifier la page
 Les produits sont dans le tableau `P` du script (nom, catégorie, prix, description), les fiches détaillées dans `DET`. Un prix à `null` est simplement masqué.
+
+## Événements scientifiques
+La liste est dans le tableau `EV` du script (date de début `s`, date de fin `e`, titre, organisateur, lien d’inscription). Les événements dont la date de fin est passée disparaissent automatiquement de la page.
