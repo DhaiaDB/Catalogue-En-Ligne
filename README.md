@@ -3,7 +3,7 @@
 Page web de présentation de la gamme Theraplos Laboratoires (19 produits), destinée aux médecins et aux pharmaciens. Pas de commande.
 
 ## Contenu
-- `index.html` : la page complète (carrousel d’événements scientifiques, gamme de produits, images et styles inclus, aucun autre fichier nécessaire)
+- `index.html` : la page complète (carrousel d’événements scientifiques, gamme de produits, bouton WhatsApp, images et styles inclus, aucun autre fichier nécessaire)
 - `.nojekyll` : indique à GitHub Pages de publier le site tel quel
 
 ## Publier avec GitHub Pages
@@ -17,3 +17,6 @@ Les produits sont dans le tableau `P` du script (nom, catégorie, prix, descript
 
 ## Événements scientifiques
 La liste est dans le tableau `EV` du script (date de début `s`, date de fin `e`, titre, organisateur, lien d’inscription). Les événements dont la date de fin est passée disparaissent automatiquement de la page.
+
+## WhatsApp
+Le numéro est écrit sous la forme `213770318349` dans le script (constante `WA`) et dans les liens `wa.me` du bouton flottant et du pied de page. Pour le changer, remplacer ce numéro partout (format international, sans 0 ni +).
