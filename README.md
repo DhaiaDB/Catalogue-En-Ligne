@@ -23,3 +23,13 @@ Le numéro est écrit sous la forme `213770318349` dans le script (constante `WA
 
 ## Photo de l’auteur
 Dans `index.html`, la constante `PHOTO` (près de la fin du script) reçoit la photo en `data:image/jpeg;base64,...`. Tant qu’elle est vide, les initiales « MB » s’affichent.
+
+## Outils du médecin
+Calculateur à trois onglets : doses (enfant et adulte), paramètres cliniques et rein, tension artérielle. Le profil accepte aussi la grossesse (terme en SA), la pression artérielle et l'ACR urinaire.
+
+- **Posologies** : tableau `DR` du script (par classe, médicament et schéma : mg/kg/j, nombre de prises, doses maximales).
+- **Grossesse et fonction rénale** : objets `PR` (compatibilité en grossesse) et `RN` (seuil de DFG et conduite) du script, indexés par nom de médicament.
+- **Sources** : objet `S` (organisme, titre, année, lien), puis `SRC` (sources de chaque médicament) et `REF_PAR` (sources des formules). Pour changer une référence ou une année, modifier `S`. La liste complète, triée par année, est téléchargeable depuis le menu « Sources et références » (`.csv` et `.ris`).
+- **Références principales** : ESC 2024 et AHA/ACC 2025 (tension), KDIGO 2024 et CKD-EPI 2021 (rein), ACOG 2019-2020 et essai CHAP 2022 (hypertension et grossesse), FDA 2020, EMA et MHRA 2025 (médicaments et grossesse), HAS/SPILF 2025 (antibiotiques), GINA 2025 (asthme).
+
+Toute modification de dose, de conduite en grossesse ou d'adaptation rénale doit être validée par un médecin ou un pharmacien avant mise en ligne. Les recommandations évoluent : revoir les années et les liens régulièrement.

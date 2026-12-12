@@ -113,6 +113,26 @@ header .hl p{font-size:.9rem;margin:0}
 .bio{grid-column:1/-1;font-size:.82rem}
 .bio summary{cursor:pointer;color:#fff;font-weight:500;padding:2px 0}
 .bio p{margin:6px 0 0;color:#e3eeff;font-size:.82rem;max-width:none}
+
+.tcard{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:linear-gradient(135deg,#0a2f73,#1560d0);color:#fff;border-radius:18px;padding:18px 20px}
+.tcard .evh{color:#fff;font-size:1.4rem}.tcard .note{color:#d6e6ff;max-width:60ch;margin:4px 0 0}
+.tcard .btn{background:#fff;color:#0b3a85;border:0;cursor:pointer}
+#tool{max-width:560px}.tb h3{margin:0 0 8px}
+.warn{background:rgba(220,90,40,.12);border:1px solid rgba(220,90,40,.45);border-radius:10px;padding:8px 12px;font-size:.82rem;margin:0 0 12px}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.fg label{display:flex;flex-direction:column;gap:3px;font-size:.8rem;color:var(--mute)}
+.fg input,.fg select{padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit;width:100%;min-width:0}
+.two{display:flex;gap:6px}.two select{width:auto}
+.tbs{display:flex;gap:8px;margin:6px 0 12px;flex-wrap:wrap}
+.res{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:8px}
+.res .big{font-size:1.5rem;font-weight:600;color:var(--blue);line-height:1.2}
+.res p{margin:4px 0;font-size:.88rem}.res ul{margin:4px 0;padding-left:1.1rem;font-size:.82rem}
+.al{color:#c2410c;font-weight:500}
+.srcb{margin-top:10px;padding-top:8px;border-top:1px dashed var(--line)}.srcb p{margin:0 0 4px;font-size:.78rem;font-weight:600;color:var(--mute)}.srcb ul{margin:0;padding-left:1.1rem;font-size:.76rem;color:var(--mute)}.srcb li{margin:2px 0}
+.rw small.rf{font-style:italic}.srcb a{color:var(--blue)}#refs .btn{padding:6px 12px;font-size:.8rem;margin:6px 6px 0 0;background:var(--blue);color:#fff;border:0;border-radius:8px;cursor:pointer}
+#refs{margin-top:12px;font-size:.8rem}#refs summary{cursor:pointer;font-weight:600;color:var(--blue)}#refs ul{margin:6px 0 0;padding-left:1.1rem;color:var(--mute)}#refs li{margin:3px 0}
+.rw{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:.9rem}.rw b{text-align:right}.rw small{display:block;color:var(--mute);font-weight:400}
+@media (max-width:420px){.fg{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -136,6 +156,7 @@ header .hl p{font-size:.9rem;margin:0}
 <div class="car"><div class="trk" id="evl" tabindex="0" aria-label="Événements scientifiques à venir"></div>
 <button class="nav prev" id="pv" aria-label="Événements précédents" hidden>‹</button><button class="nav next" id="nx" aria-label="Événements suivants">›</button></div>
 </div></section>
+<section id="outils"><div class="wrap evw"><div class="tcard"><div><h2 class="evh">Outils du médecin</h2><p class="note">Calculateur de doses selon le poids et l’âge (enfant et adulte), avec alertes grossesse et fonction rénale. Paramètres cliniques : IMC, surface corporelle, DFG (CKD-EPI 2021), stade KDIGO, besoins hydriques, classification de la tension artérielle (ESC 2024, AHA/ACC 2025). Chaque résultat indique ses sources et l’année ; la liste est téléchargeable.</p></div><button class="btn" id="otool">Ouvrir le calculateur</button></div></div></section>
 <section id="gamme">
 <div class="wrap sech"><h2 class="evh">Découvrez nos produits</h2></div>
 <div class="tools"><div class="wrap">
@@ -158,6 +179,27 @@ header .hl p{font-size:.9rem;margin:0}
 <p class="note">Producteur et distributeur de produits pharmaceutiques et parapharmaceutiques. Prix en dinars algériens (DA).</p>
 </div></footer>
 
+<dialog id="tool"><button class="close" id="tx" aria-label="Fermer">✕</button><div class="body tb">
+<h3>Calculateur du médecin</h3>
+<p class="warn">Aide au calcul réservée aux professionnels de santé. Elle ne remplace ni le jugement clinique, ni le RCP du produit, ni les recommandations nationales. Vérifiez toute dose avant de prescrire.</p>
+<div class="fg">
+<label>Poids (kg)<input type="number" id="pw" min="0" step="0.1" inputmode="decimal"></label>
+<label>Âge<span class="two"><input type="number" id="pa" min="0" step="1" inputmode="decimal"><select id="pu"><option value="y">ans</option><option value="m">mois</option></select></span></label>
+<label>Taille (cm)<input type="number" id="ph" min="0" step="1" inputmode="decimal"></label>
+<label>Sexe<select id="ps"><option value="">—</option><option value="M">Homme / garçon</option><option value="F">Femme / fille</option></select></label>
+<label>Grossesse<select id="pg"><option value="">Non / non applicable</option><option value="1">Enceinte</option></select></label>
+<label>Terme (SA)<input type="number" id="sa" min="3" max="42" step="1" inputmode="decimal" placeholder="semaines d’aménorrhée"></label>
+<label>PA systolique / diastolique (mmHg)<span class="two"><input type="number" id="bs" min="0" step="1" inputmode="decimal"><input type="number" id="bd" min="0" step="1" inputmode="decimal"></span></label>
+<label>ACR urinaire (mg/g), facultatif<input type="number" id="acr" min="0" step="any" inputmode="decimal"></label>
+<label>Créatinine<span class="two"><input type="number" id="pc" min="0" step="0.01" inputmode="decimal"><select id="pcu"><option value="mg">mg/dL</option><option value="um">µmol/L</option></select></span></label>
+</div>
+<div class="tbs"><button class="tab" id="t1" aria-pressed="true">Dose d’un médicament</button><button class="tab" id="t2" aria-pressed="false">Paramètres cliniques et rein</button><button class="tab" id="t3" aria-pressed="false">Tension artérielle</button></div>
+<div id="v1"><div class="fg"><label>Médicament<select id="dsel"></select></label><label>Schéma<select id="rsel"></select></label><label>Concentration de la forme buvable (mg pour 5 ml), facultatif<input type="number" id="cc" min="0" step="any" inputmode="decimal" placeholder="ex. 250"></label></div><div id="o1"></div></div>
+<div id="v2" hidden><div id="o2"></div></div>
+<div id="v3" hidden><div id="o3"></div></div>
+<details id="refs"><summary>Sources et références (avec année, les plus récentes d’abord)</summary><button class="btn" id="dc">Télécharger (.csv, Excel)</button><button class="btn" id="dr">Télécharger (.ris, Zotero/EndNote)</button><ul id="rl"></ul></details>
+<p class="note">Posologies reprises de références publiées (adultes et enfants) (sources et année indiquées sous chaque résultat), à confronter au RCP du produit utilisé. Les recommandations évoluent : vérifier la version la plus récente. Le laboratoire Theraplos n’engage pas sa responsabilité dans l’usage de cet outil.</p>
+</div></dialog>
 <dialog id="dlg"><button class="close" id="x" aria-label="Fermer">✕</button><div id="dc"></div></dialog>
 
 <script>
@@ -252,6 +294,191 @@ $("pv").onclick=()=>$("evl").scrollBy({left:-$("evl").clientWidth*.8,behavior:"s
 renderEv();
 const PHOTO="";
 if(PHOTO)$("av").innerHTML=`<img src="${PHOTO}" alt="Dr BENGHALEM">`;
+
+/* ===== Outils du médecin ===== */
+const DR=[
+["Antalgiques et antipyrétiques",[{n:"Paracétamol",r:[{k:"15 mg/kg toutes les 6 h",mkd:60,n:4,maxD:1000,maxKgDay:60,maxDay:4000,low:{kg:5,mkd:40},days:"Selon la douleur ou la fièvre",notes:["Au moins 4 à 6 h entre deux prises, 4 prises maximum par 24 h","Avant 5 kg : 10 mg/kg par prise","Vérifier l’absence d’un autre produit contenant du paracétamol"],ci:["Insuffisance hépatique sévère","Adulte < 50 kg, dénutrition, alcoolisme chronique : maximum 3 g/j"]}]}]],
+["Anti-inflammatoires",[{n:"Ibuprofène",r:[{k:"10 mg/kg toutes les 8 h",mkd:30,n:3,maxD:400,maxKgDay:30,maxDay:1200,minMo:3,minKg:5,minMsg:"Ibuprofène non recommandé avant 3 mois ou en dessous de 5 kg.",days:"Courte durée, au cours d’un repas",notes:["Dose maximale : 30 mg/kg/j, sans dépasser 1200 mg/j"],ci:["Déshydratation, insuffisance rénale, ulcère gastro-duodénal","Varicelle (éviter)","Allergie aux AINS ou à l’aspirine"]}]}]],
+["Antibiotiques",[
+{n:"Amoxicilline",r:[{k:"Standard : 50 mg/kg/j en 2 prises",mkd:50,n:2,maxDay:3000,ad:{kg:40,txt:"Schéma adulte (≥ 40 kg) : 500 mg à 1 g toutes les 8 h selon l’indication, maximum 3 g/j. Angine à streptocoque A (HAS/SPILF 2025) : 2 g/j en 2 prises pendant 6 jours."},notes:["Plafond de 3 g/j","Enfant, otite : 80 mg/kg/j en 2 prises, max 3 g/j (HAS/SPILF) ; angine : 50 mg/kg/j, max 2 g/j"],ci:["Allergie aux pénicillines","Adapter en cas d’insuffisance rénale"]},{k:"Forte dose : 90 mg/kg/j en 2 prises",mkd:90,n:2,maxDay:3000,ad:{kg:40,txt:"Schéma adulte (≥ 40 kg) : 1 g toutes les 8 h, maximum 3 g/j."},notes:["Plafond de 3 g/j","Réservée aux indications nécessitant une forte dose (otite moyenne aiguë, pneumonie)"],ci:["Allergie aux pénicillines","Adapter en cas d’insuffisance rénale"]}]},
+{n:"Amoxicilline + acide clavulanique",r:[{k:"Standard : 45 mg/kg/j d’amoxicilline en 2 prises",mkd:45,n:2,maxD:875,ad:{kg:40,txt:"Schéma adulte (≥ 40 kg) : 875/125 mg toutes les 12 h."},notes:["Dose exprimée en amoxicilline, maximum 875 mg par prise"],ci:["Allergie aux pénicillines","Antécédent d’atteinte hépatique liée à l’association"]},{k:"Forte dose : 90 mg/kg/j d’amoxicilline en 2 prises",mkd:90,n:2,maxDay:4000,ad:{kg:40,txt:"Schéma adulte (≥ 40 kg) : 875/125 mg toutes les 12 h."},notes:["Utiliser une forme au rapport amoxicilline/clavulanate adapté (14:1), pour limiter la dose d’acide clavulanique","Maximum 4 g/j d’amoxicilline"],ci:["Allergie aux pénicillines"]}]},
+{n:"Azithromycine",r:[{k:"5 jours : 10 mg/kg à J1, puis 5 mg/kg/j",sched:[{d:"J1",mk:10,max:500},{d:"J2 à J5",mk:5,max:250}],notes:["1 prise par jour"],ci:["Risque d’allongement du QT : vérifier les interactions"]},{k:"3 jours : 10 mg/kg/j",sched:[{d:"J1 à J3",mk:10,max:500}],notes:["1 prise par jour"],ci:["Risque d’allongement du QT : vérifier les interactions"]}]},
+{n:"Céfixime",r:[{k:"8 mg/kg/j en 1 prise",mkd:8,n:1,maxDay:400,notes:["Peut aussi être donné en 2 prises","Maximum 400 mg/j"],ci:["Allergie aux céphalosporines","Adapter en cas d’insuffisance rénale"]}]},
+{n:"Cefpodoxime",r:[{k:"8 mg/kg/j en 2 prises",mkd:8,n:2,maxDay:400,notes:["Maximum 400 mg/j (200 mg/j dans l’angine de l’enfant), HAS/SPILF"],ci:["Allergie aux céphalosporines","Adapter en cas d’insuffisance rénale"]}]},
+{n:"Céfuroxime axétil",r:[{k:"15 mg/kg par prise, 2 fois par jour",mkd:30,n:2,maxD:500,notes:["Maximum 500 mg par prise"],ci:["Allergie aux céphalosporines"]}]},
+{n:"Cotrimoxazole (dose exprimée en triméthoprime)",r:[{k:"6 mg/kg/j de triméthoprime en 2 prises",mkd:6,n:2,maxD:160,minMo:2,minMsg:"Cotrimoxazole contre-indiqué avant 2 mois.",notes:["Dose exprimée en triméthoprime, maximum 160 mg par prise","Des doses plus élevées existent pour des indications spécifiques"],ci:["Allergie aux sulfamides","Déficit en G6PD","Insuffisance rénale ou hépatique sévère"]},{k:"12 mg/kg/j de triméthoprime en 2 prises",mkd:12,n:2,maxD:160,minMo:2,minMsg:"Cotrimoxazole contre-indiqué avant 2 mois.",notes:["Dose exprimée en triméthoprime, maximum 160 mg par prise (plafond prudent)"],ci:["Allergie aux sulfamides","Déficit en G6PD","Insuffisance rénale ou hépatique sévère"]}]}
+]],
+["Antihistaminiques (selon l’âge)",[
+{n:"Cétirizine",r:[{k:"Selon l’âge",tbl:[{a:24,b:72,mg:2.5,t:"2,5 mg 1 fois par jour (jusqu’à 5 mg/j, en 2 prises)"},{a:72,b:144,mg:5,t:"5 à 10 mg 1 fois par jour selon l’intensité"},{a:144,b:1e9,mg:10,t:"10 mg 1 fois par jour"}],low:"Avant 2 ans : avis spécialisé",notes:["Peut être sédative","Adapter en cas d’insuffisance rénale"]}]},
+{n:"Loratadine",r:[{k:"Selon l’âge",tbl:[{a:24,b:72,mg:5,t:"5 mg 1 fois par jour"},{a:72,b:1e9,mg:10,t:"10 mg 1 fois par jour (selon certaines AMM : 5 mg si poids ≤ 30 kg)"}],low:"Avant 2 ans : avis spécialisé",notes:["Peu sédative"]}]},
+{n:"Désloratadine",r:[{k:"Selon l’âge",tbl:[{a:12,b:72,mg:1.25,t:"1,25 mg 1 fois par jour"},{a:72,b:144,mg:2.5,t:"2,5 mg 1 fois par jour"},{a:144,b:1e9,mg:5,t:"5 mg 1 fois par jour"}],low:"Avant 12 mois : avis spécialisé",notes:["Sirop courant : 0,5 mg/ml (soit 2,5 mg pour 5 ml)"]}]}
+]],
+["Corticoïdes",[
+{n:"Prednisolone / prednisone",r:[{k:"Asthme, exacerbation : 1 mg/kg/j (max 40 mg)",mkd:1,n:1,maxD:40,days:"3 à 5 jours",notes:["Prise le matin, au cours d’un repas","Adulte et adolescent : 40 à 50 mg/j pendant 5 à 7 jours (GINA 2025)"],ci:["Cure courte (moins de 7 jours) : en général sans dégression","Tenir compte d’une infection active, d’un diabète, d’une HTA"]},{k:"Forme plus sévère : 2 mg/kg/j (max 60 mg)",mkd:2,n:1,maxD:60,days:"3 à 5 jours",notes:["Prise le matin, au cours d’un repas"],ci:["Cure courte (moins de 7 jours) : en général sans dégression","Tenir compte d’une infection active, d’un diabète, d’une HTA"]},{k:"Laryngite (croup) : 1 mg/kg en dose unique",mkd:1,n:1,maxD:60,days:"Dose unique",notes:["Alternative lorsque la dexaméthasone n’est pas disponible"],ci:[]}]},
+{n:"Dexaméthasone",r:[{k:"Laryngite : 0,15 mg/kg en dose unique (max 10 mg)",mkd:.15,n:1,maxD:10,days:"Dose unique",notes:["Dose faible, d’efficacité comparable à 0,6 mg/kg dans les formes légères à modérées"],ci:[]},{k:"0,6 mg/kg en dose unique (max 16 mg)",mkd:.6,n:1,maxD:16,days:"Dose unique (laryngite) ou 1 à 2 jours (asthme)",notes:["Maximum 16 mg par dose"],ci:[]}]}
+]]];
+/* Sources : [organisme, titre, année, lien] */
+const S={
+esc24:["ESC (McEvoy JW et al.)","2024 ESC Guidelines for the management of elevated blood pressure and hypertension. Eur Heart J 2024;45:3912-4018","2024","https://doi.org/10.1093/eurheartj/ehae178"],
+aha25:["AHA/ACC et al. (Jones DW et al.)","2025 Guideline for the Prevention, Detection, Evaluation, and Management of High Blood Pressure in Adults. Hypertension 2025;82:e212-e316","2025","https://doi.org/10.1161/HYP.0000000000000249"],
+kdigo24:["KDIGO","KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease. Kidney Int 2024;105(4S):S117-S314","2024","https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf"],
+kdbp:["KDIGO","KDIGO 2021 Clinical Practice Guideline for the Management of Blood Pressure in CKD. Kidney Int 2021;99(3S):S1-S87","2021",""],
+ckdepi:["Inker LA et al. (CKD-EPI)","New creatinine- and cystatin C-based equations to estimate GFR without race. N Engl J Med 2021;385:1737-1749","2021","https://doi.org/10.1056/NEJMoa2102953"],
+acog222:["ACOG","Practice Bulletin 222 : Gestational Hypertension and Preeclampsia. Obstet Gynecol 2020;135:e237-e260","2020","https://pubmed.ncbi.nlm.nih.gov/32443079/"],
+acog203:["ACOG","Practice Bulletin 203 : Chronic Hypertension in Pregnancy. Obstet Gynecol 2019;133:e26-e50","2019",""],
+chap:["Tita ATN et al. (CHAP)","Treatment for Mild Chronic Hypertension during Pregnancy. N Engl J Med 2022;386:1781-1792","2022",""],
+fdans:["FDA","Drug Safety Communication : avoid use of NSAIDs in pregnancy at 20 weeks or later","2020","https://www.fda.gov/safety/nonsteroidal-anti-inflammatory-drugs-nsaids-drug-safety-communication-avoid-use-nsaids-pregnancy-20"],
+ema25:["EMA","Use of paracetamol during pregnancy unchanged in the EU (communiqué du 23 septembre 2025)","2025",""],
+mhra25:["MHRA","Paracetamol and pregnancy : reminder that taking paracetamol during pregnancy remains safe. Drug Safety Update, septembre 2025","2025","https://www.gov.uk/drug-safety-update/paracetamol-and-pregnancy-reminder-that-taking-paracetamol-during-pregnancy-remains-safe"],
+crat:["CRAT (France)","Centre de Référence sur les Agents Tératogènes : fiches médicament et grossesse (mise à jour continue)","2025","https://www.lecrat.fr/"],
+hasoma:["HAS / SPILF / GPIP","Choix et durées d’antibiothérapies : otite moyenne aiguë purulente de l’enfant (fiche mémo, mise à jour)","2025","https://www.has-sante.fr/jcms/c_2722749/fr/"],
+hasang:["HAS / SPILF / GPIP","Choix et durées d’antibiothérapies : angine aiguë de l’enfant (fiche mémo, mise à jour)","2025","https://www.has-sante.fr/jcms/p_3529229/fr/"],
+hasanga:["HAS / SPILF","Choix et durées d’antibiothérapies : angine aiguë de l’adulte (mis en ligne juillet 2024, mise à jour 13 mai 2025)","2025","https://www.has-sante.fr/jcms/p_3529230/fr/"],
+gina:["GINA","Global Strategy for Asthma Management and Prevention, 2025 update (mise à jour mineure de novembre 2025)","2025","https://ginasthma.org/2025-gina-strategy-report/"],
+rb:["AAP","Red Book 2024-2027 : Report of the Committee on Infectious Diseases, 33e éd.","2024",""],
+fdaaz:["FDA","Zithromax (azithromycine), information de prescription : schémas de 3 et de 5 jours","en vigueur",""],
+rcp:["ANSM / fabricant","RCP (résumé des caractéristiques du produit) de la spécialité utilisée, version en vigueur","en vigueur","https://base-donnees-publique.medicaments.gouv.fr/"],
+oma13:["AAP (Lieberthal AS et al.)","The Diagnosis and Management of Acute Otitis Media. Pediatrics 2013;131:e964-e999","2013",""],
+cap11:["IDSA/PIDS (Bradley JS et al.)","Community-Acquired Pneumonia in Infants and Children. Clin Infect Dis 2011;53:e25-e76","2011",""],
+afs:["SPILF / Afssaps","Antibiothérapie par voie générale en pratique courante : infections respiratoires hautes","2011","https://www.infectiologie.com/UserFiles/File/medias/Recos/2011-infections-respir-hautes-recommandations.pdf"],
+aap11:["AAP (Sullivan JE, Farrar HC)","Fever and Antipyretic Use in Children. Pediatrics 2011;127:580-587","2011",""],
+oms10:["OMS","Model Formulary for Children","2010",""],
+cro11:["Russell KF et al.","Glucocorticoids for croup. Cochrane Database Syst Rev 2011","2011",""],
+bj04:["Bjornson CL et al.","A randomized trial of a single dose of oral dexamethasone for mild croup. N Engl J Med 2004;351:1306-1313","2004",""],
+fif07:["Fifoot AA, Ting JY","Comparison between single-dose oral prednisolone and oral dexamethasone in croup. Emerg Med Australas 2007;19:51-58","2007",""],
+mos:["Mosteller RD","Simplified calculation of body-surface area. N Engl J Med 1987;317:1098","1987",""],
+dev:["Devine BJ","Gentamicin therapy. Drug Intell Clin Pharm 1974;8:650-655","1974",""],
+cg:["Cockcroft DW, Gault MH","Prediction of creatinine clearance from serum creatinine. Nephron 1976;16:31-41","1976",""],
+sch:["Schwartz GJ et al.","New equations to estimate GFR in children with CKD (formule bedside). J Am Soc Nephrol 2009;20:629-637","2009",""],
+hs:["Holliday MA, Segar WE","The maintenance need for water in parenteral fluid therapy. Pediatrics 1957;19:823-832","1957",""],
+imc:["OMS","Obesity : preventing and managing the global epidemic (WHO Technical Report Series 894)","2000",""]
+};
+const SRC={
+"Paracétamol":["hasoma","aap11","oms10","ema25","mhra25","rcp"],
+"Ibuprofène":["hasoma","fdans","aap11","oms10","rcp"],
+"Amoxicilline":["hasoma","hasang","hasanga","oma13","cap11","rcp"],
+"Amoxicilline + acide clavulanique":["hasoma","oma13","rcp"],
+"Azithromycine":["fdaaz","rb","rcp"],
+"Céfixime":["afs","rcp"],
+"Cefpodoxime":["hasoma","hasang","hasanga","rcp"],
+"Céfuroxime axétil":["hasanga","afs","rcp"],
+"Cotrimoxazole (dose exprimée en triméthoprime)":["hasoma","oms10","rb","rcp"],
+"Cétirizine":["rcp"],"Loratadine":["rcp"],"Désloratadine":["rcp"],
+"Prednisolone / prednisone":["gina","cro11","rcp"],
+"Dexaméthasone":["cro11","bj04","fif07"]
+};
+const REF_PAR={imc:["imc"],bsa:["mos"],ibw:["dev"],cg:["cg"],sch:["sch"],hs:["hs"],ckd:["ckdepi","kdigo24"]};
+const fs=k=>{const r=S[k];return `${r[0]}, ${r[1]} (${r[2]})`+(r[3]?` <a href="${r[3]}" target="_blank" rel="noopener">lien</a>`:"")};
+const srcList=a=>`<div class="srcb"><p>Sources et année</p><ul>${a.map(k=>`<li>${fs(k)}</li>`).join("")}</ul></div>`;
+/* Grossesse : [texte] ; fonction rénale : [seuil de DFG en ml/min, conduite] */
+const PR={
+"Paracétamol":"antalgique/antipyrétique de première intention à tous les stades, à la dose efficace la plus faible et la durée la plus courte. EMA et MHRA (sept. 2025) : pas de lien causal établi avec l’autisme.",
+"Ibuprofène":"à éviter dès 20 SA (FDA 2020 : oligoamnios, atteinte rénale fœtale) ; contre-indiqué à partir de 24 SA (RCP France) en raison du risque de fermeture du canal artériel. Préférer le paracétamol.",
+"Amoxicilline":"compatible avec la grossesse.","Amoxicilline + acide clavulanique":"compatible avec la grossesse.",
+"Azithromycine":"utilisable si nécessaire (données rassurantes).",
+"Céfixime":"céphalosporine compatible avec la grossesse.","Cefpodoxime":"céphalosporine compatible avec la grossesse.","Céfuroxime axétil":"céphalosporine compatible avec la grossesse.",
+"Cotrimoxazole (dose exprimée en triméthoprime)":"à éviter au 1er trimestre (antagoniste des folates) et en fin de grossesse (risque néonatal), sauf nécessité.",
+"Cétirizine":"possible (antihistaminique de choix avec la loratadine).","Loratadine":"possible (antihistaminique de choix avec la cétirizine).",
+"Désloratadine":"données plus limitées : préférer la loratadine ou la cétirizine.",
+"Prednisolone / prednisone":"utilisable si indiqué (en grande partie inactivée par le placenta) ; surveiller glycémie et tension.",
+"Dexaméthasone":"traverse le placenta : réserver aux indications précises, avis obstétrical."
+};
+const RN={
+"Paracétamol":[30,"espacer les prises (au moins 6 h) ; DFG < 10 : au moins 8 h."],
+"Ibuprofène":[30,"contre-indiqué ; éviter les AINS en cas d’IRC, surtout avec IEC/ARA2 ou diurétique."],
+"Amoxicilline":[30,"DFG 10-30 : 500 mg toutes les 12 h au maximum ; < 10 : 500 mg toutes les 24 h."],
+"Amoxicilline + acide clavulanique":[30,"ne pas utiliser la forme 875/125 ; DFG 10-30 : 500/125 mg toutes les 12 h ; < 10 : toutes les 24 h."],
+"Azithromycine":[10,"pas d’adaptation en général ; prudence si DFG < 10."],
+"Céfixime":[60,"DFG 21-60 : environ 75 % de la dose ; ≤ 20 : 50 %."],
+"Cefpodoxime":[30,"espacer à une prise toutes les 24 h."],
+"Céfuroxime axétil":[30,"DFG 10-30 : toutes les 24 h ; < 10 : toutes les 48 h."],
+"Cotrimoxazole (dose exprimée en triméthoprime)":[30,"DFG 15-30 : réduire de moitié ; < 15 : éviter. Surveiller la kaliémie."],
+"Cétirizine":[50,"diviser la dose par 2 (RCP européen)."],
+"Loratadine":[30,"adulte : 10 mg un jour sur deux."],
+"Désloratadine":[30,"prudence en cas d’insuffisance rénale sévère."],
+"Prednisolone / prednisone":[0,"pas d’adaptation de dose."],"Dexaméthasone":[0,"pas d’adaptation de dose."]
+};
+const kidney=()=>{const w=+$("pw").value,mo=ageMo(),hc=+$("ph").value,sx=$("ps").value,cr=+$("pc").value;if(!cr||mo===null)return null;const sc=$("pcu").value==="um"?cr/88.4:cr,y=mo/12;
+ if(y>=18&&w&&sx)return{v:(140-y)*w/(72*sc)*(sx==="F"?.85:1),t:"Cockcroft-Gault"};
+ if(y>=1&&y<18&&hc)return{v:.413*hc/sc,t:"Schwartz"};return null};
+const FL=[];DR.forEach(g=>g[1].forEach(d=>FL.push({c:g[0],...d})));
+const fm=x=>{x=+x;const v=x>=100?Math.round(x):x>=10?+x.toFixed(1):+x.toFixed(2);return v.toLocaleString("fr-FR")};
+const ageMo=()=>{const a=+$("pa").value;if($("pa").value==="")return null;return $("pu").value==="y"?a*12:a};
+const intv=n=>n===1?"1 prise par jour":n+" prises par jour (toutes les "+(24/n)+" h)";
+(function(){const s=$("dsel");DR.forEach(g=>{const o=document.createElement("optgroup");o.label=g[0];g[1].forEach(d=>{const i=FL.findIndex(f=>f.n===d.n),op=document.createElement("option");op.value=i;op.textContent=d.n;o.append(op)});s.append(o)});fillR()})();
+function fillR(){const d=FL[$("dsel").value];$("rsel").innerHTML=d.r.map((r,i)=>`<option value="${i}">${r.k}</option>`).join("");calc()}
+function calcDose(){
+ const w=+$("pw").value,mo=ageMo(),d=FL[$("dsel").value],r=d.r[$("rsel").value],c=+$("cc").value,o=$("o1");
+ if(!w||mo===null){o.innerHTML='<p class="note">Renseignez le poids et l’âge du patient.</p>';return}
+ let h=`<div class="res"><p><b>${d.n}</b><br><small>${r.k}</small></p>`,al=[];
+ const vol=m=>c?` <span class="note">soit ${fm(m/c*5)} ml (${fm(c)} mg/5 ml)</span>`:"";
+ if((r.minMo&&mo<r.minMo)||(r.minKg&&w<r.minKg)){o.innerHTML=h+`<p class="al">${r.minMsg}</p></div>`;return}
+ if(r.tbl){const t=r.tbl.find(t=>mo>=t.a&&mo<t.b);if(!t){o.innerHTML=h+`<p class="al">${r.low}</p></div>`;return}
+  h+=`<div class="big">${fm(t.mg)} mg${c?"":""}</div><p>${t.t}${vol(t.mg)}</p>`}
+ else if(r.sched){h+=r.sched.map(s=>{const m=Math.min(s.mk*w,s.max);if(s.mk*w>s.max)al.push("Plafond de "+s.max+" mg appliqué ("+s.d+")");return `<p><b>${s.d} : ${fm(m)} mg</b> (${fm(m/w)} mg/kg) en 1 prise${vol(m)}</p>`}).join("")}
+ else if(r.ad&&w>=r.ad.kg){h+=`<p class="al">${r.ad.txt}</p>`}
+ else{
+  let mkd=(r.low&&w<r.low.kg)?r.low.mkd:r.mkd,per=mkd*w/r.n;
+  if(r.maxD&&per>r.maxD){per=r.maxD;al.push("Dose maximale par prise appliquée : "+r.maxD+" mg")}
+  const mx=Math.min(r.maxDay||1e9,r.maxKgDay?r.maxKgDay*w:1e9);
+  if(per*r.n>mx){per=mx/r.n;al.push("Dose journalière maximale appliquée : "+fm(mx)+" mg/j")}
+  const day=per*r.n;
+  h+=`<div class="big">${fm(per)} mg par prise</div><p>${intv(r.n)}${vol(per)}</p><p>Dose journalière : <b>${fm(day)} mg</b> (${fm(day/w)} mg/kg/j)</p>`;
+  if(r.days)h+=`<p>Durée : ${r.days}</p>`}
+ if(al.length)h+=`<p class="al">${al.join(". ")}.</p>`;
+ if(r.notes&&r.notes.length)h+=`<ul>${r.notes.map(x=>`<li>${x}</li>`).join("")}</ul>`;
+ if(r.ci&&r.ci.length)h+=`<p class="note"><b>À vérifier :</b></p><ul>${r.ci.map(x=>`<li>${x}</li>`).join("")}</ul>`;
+ const pg=$("pg").value==="1",sa=+$("sa").value,kf=kidney();
+ if(PR[d.n])h+=pg?`<p class="al"><b>Grossesse${sa?" ("+sa+" SA)":""} :</b> ${PR[d.n]}</p>`:`<p class="note">Grossesse : ${PR[d.n]}</p>`;
+ const x=RN[d.n];if(x&&x[0]){h+=kf&&kf.v<x[0]?`<p class="al"><b>Fonction rénale (≈ ${fm(kf.v)} ml/min, ${kf.t}) :</b> ${x[1]} La dose affichée n’est pas ajustée.</p>`:`<p class="note">Si DFG &lt; ${x[0]} ml/min : ${x[1]}</p>`}
+ h+=srcList(SRC[d.n]||["rcp"]);
+ o.innerHTML=h+"</div>";
+}
+function calcPar(){
+ const w=+$("pw").value,mo=ageMo(),hc=+$("ph").value,sx=$("ps").value,cr=+$("pc").value,yr=mo===null?null:mo/12,o=$("o2");
+ const scr=cr?($("pcu").value==="um"?cr/88.4:cr):0,R=[];
+ const row=(t,v,s,k)=>R.push(`<div class="rw"><span>${t}${s?`<small>${s}</small>`:""}${k?`<small class="rf">Réf. : ${REF_PAR[k].map(x=>S[x][0]+" "+S[x][2]).join(" ; ")}</small>`:""}</span><b>${v}</b></div>`);
+ if(w&&hc){const m=hc/100,bmi=w/(m*m);let cat="";if(yr!==null&&yr>=18)cat=bmi<18.5?"Insuffisance pondérale":bmi<25?"Poids normal":bmi<30?"Surpoids":"Obésité";else cat="Enfant : se référer aux courbes de l’IMC pour l’âge";row("IMC",fm(bmi)+" kg/m²",cat,"imc");row("Surface corporelle (Mosteller)",fm(Math.sqrt(hc*w/3600))+" m²","√(taille × poids / 3600)","bsa")}
+ if(hc&&sx&&yr!==null&&yr>=18){const inch=hc/2.54,ibw=(sx==="M"?50:45.5)+2.3*Math.max(inch-60,0);row("Poids idéal (Devine)",fm(ibw)+" kg","Adulte, taille ≥ 152 cm","ibw")}
+ if(w&&scr&&sx&&yr!==null&&yr>=18){const cg=(140-yr)*w/(72*scr)*(sx==="F"?.85:1);row("Clairance de la créatinine (Cockcroft-Gault)",fm(cg)+" ml/min","Adulte, poids réel. Chez le patient obèse, utiliser le poids idéal","cg")}
+ if(hc&&scr&&yr!==null&&yr>=1&&yr<18){row("DFG estimé (Schwartz)",fm(0.413*hc/scr)+" ml/min/1,73 m²","Enfant : 0,413 × taille (cm) / créatinine (mg/dL)","sch")}
+ if(yr!==null&&yr>=18&&scr&&sx){const k=sx==="F"?.7:.9,al=sx==="F"?-.241:-.302,e=142*Math.pow(Math.min(scr/k,1),al)*Math.pow(Math.max(scr/k,1),-1.2)*Math.pow(.9938,yr)*(sx==="F"?1.012:1),acr=+$("acr").value,G=e>=90?"G1":e>=60?"G2":e>=45?"G3a":e>=30?"G3b":e>=15?"G4":"G5",A=acr?(acr<30?"A1":acr<=300?"A2":"A3"):"";
+  row("DFG (CKD-EPI 2021, sans coefficient ethnique)",fm(e)+" ml/min/1,73 m²","KDIGO 2024 : "+G+(A?" "+A:" · ACR non renseigné")+" · maladie rénale chronique si anomalie > 3 mois"+($("pg").value==="1"?" · équation non validée pendant la grossesse":""),"ckd")}
+ if(w){const ml=w<=10?100*w:w<=20?1000+50*(w-10):1500+20*(w-20);row("Besoins hydriques d’entretien (Holliday-Segar)",fm(ml)+" ml/jour","soit "+fm(ml/24)+" ml/h","hs")}
+ o.innerHTML=R.length?R.join(""):'<p class="note">Renseignez le poids, la taille, l’âge, le sexe et la créatinine pour obtenir les paramètres disponibles.</p>';
+}
+function calcBP(){
+ const s=+$("bs").value,d=+$("bd").value,mo=ageMo(),y=mo===null?null:mo/12,o=$("o3"),pg=$("pg").value==="1",sa=+$("sa").value,kf=kidney(),acr=+$("acr").value;
+ if(!s||!d){o.innerHTML='<p class="note">Renseignez la pression artérielle systolique et diastolique (moyenne de mesures au repos).</p>';return}
+ if(y!==null&&y<18){o.innerHTML='<p class="al">Classification réservée à l’adulte. Chez l’enfant, se référer aux percentiles selon l’âge, le sexe et la taille.</p>';return}
+ const esc=s>=140||d>=90?"Hypertension":s>=120||d>=70?"PA élevée":"PA non élevée",aha=s>=140||d>=90?"Hypertension de stade 2":s>=130||d>=80?"Hypertension de stade 1":s>=120?"PA élevée":"Normale",R=[];
+ const row=(t,v,n)=>R.push(`<div class="rw"><span>${t}${n?`<small>${n}</small>`:""}</span><b>${v}</b></div>`);
+ let ex="";
+ if(pg){
+  const sv=s>=160||d>=110;
+  row("Grossesse : "+(sv?"hypertension sévère":s>=140||d>=90?"hypertension":"PA < 140/90"),s+"/"+d+" mmHg",sa?sa+" SA":"terme non renseigné");
+  if(sv)ex+='<p class="al">PA ≥ 160/110 persistante (≥ 15 min) : urgence obstétricale. Traiter dans les 30 à 60 minutes (labétalol IV, hydralazine IV ou nifédipine orale) et orienter vers un service d’obstétrique (ACOG).</p>';
+  else if(s>=140||d>=90)ex+=(sa>=20?'<p class="al">Après 20 SA : rechercher une hypertension gestationnelle ou une prééclampsie (protéinurie, bilan biologique, avis obstétrical).</p>':'')+'<p>Avant 20 SA ou HTA connue : HTA chronique. Débuter ou ajuster le traitement dès 140/90, avec une cible &lt; 140/90 (essai CHAP 2022 ; ACOG). Options : labétalol, nifédipine à libération prolongée, méthyldopa.</p>';
+  ex+='<p class="al">IEC, ARA2 et inhibiteurs de la rénine : contre-indiqués pendant la grossesse.</p><p>Discuter l’aspirine à faible dose (81 mg/j) pour prévenir la prééclampsie chez les patientes à risque (AHA/ACC 2025 ; ACOG).</p>';
+  o.innerHTML=R.join("")+ex+srcList(["acog222","acog203","chap","aha25"]);return}
+ row("Classification ESC 2024",esc,"Non élevée &lt; 120/70 · élevée 120-139/70-89 · hypertension ≥ 140/90");
+ row("Classification AHA/ACC 2025",aha,"Normale &lt; 120/80 · élevée 120-129/&lt; 80 · stade 1 130-139/80-89 · stade 2 ≥ 140/90");
+ ex+='<p>Confirmer le diagnostic par des mesures hors cabinet (automesure ou MAPA). Objectif sous traitement : PAS 120-129 mmHg si toléré (ESC 2024) ; &lt; 130/80 mmHg (AHA/ACC 2025).</p>';
+ if(kf&&kf.v<60||acr>=30)ex+='<p class="al">Atteinte rénale probable'+(kf?" (DFG ≈ "+fm(kf.v)+" ml/min)":"")+' : cible de PAS &lt; 120 mmHg si tolérée avec mesure standardisée (KDIGO 2021). IEC ou ARA2 à la dose maximale tolérée si albuminurie A3, ou A2 avec diabète (KDIGO 2024). Surveiller créatinine et kaliémie.</p>';
+ if(s>=180||d>=120)ex+='<p class="al">PA ≥ 180/120 : rechercher des signes de gravité (atteinte d’organe) ; urgence si présents.</p>';
+ o.innerHTML=R.join("")+ex+srcList(["esc24","aha25"].concat(kf&&kf.v<60||acr>=30?["kdbp","kdigo24"]:[]));
+}
+function calc(){calcDose();calcPar();calcBP()}
+["pw","pa","pu","ph","ps","pc","pcu","cc","rsel","pg","sa","bs","bd","acr"].forEach(i=>$(i).addEventListener("input",calc));
+$("dsel").addEventListener("change",()=>{$("cc").value="";fillR()});
+$("otool").onclick=()=>$("tool").showModal();$("tx").onclick=()=>$("tool").close();
+["t1","t2","t3"].forEach((t,i,A)=>$(t).onclick=()=>A.forEach((u,j)=>{$("v"+(j+1)).hidden=j!==i;$(u).setAttribute("aria-pressed",j===i)}));
+(function(){const R=Object.values(S).sort((a,b)=>parseInt(b[2])-parseInt(a[2])||0);
+$("rl").innerHTML=R.map(r=>`<li>${r[0]}, ${r[1]} (${r[2]})${r[3]?` <a href="${r[3]}" target="_blank" rel="noopener">lien</a>`:""}</li>`).join("");
+const dl=(n,m,t)=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:m}));a.download=n;document.body.append(a);a.click();a.remove()};
+$("dc").onclick=()=>dl("sources-theraplos.csv","text/csv;charset=utf-8","\ufeff"+["Organisme;Titre;Année;Lien"].concat(R.map(r=>r.map(x=>'"'+x.replace(/"/g,'""')+'"').join(";"))).join("\r\n"));
+$("dr").onclick=()=>dl("sources-theraplos.ris","application/x-research-info-systems",R.map(r=>"TY  - GEN\r\nAU  - "+r[0]+"\r\nTI  - "+r[1]+"\r\nPY  - "+parseInt(r[2])+(r[3]?"\r\nUR  - "+r[3]:"")+"\r\nER  - ").join("\r\n"))})();
+calc();
 </script>
 </body>
 </html>
